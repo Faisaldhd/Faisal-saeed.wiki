@@ -1,0 +1,98 @@
+
+(download robot arm)
+
+first we use ubuntu 16.04 
+
+open treminal and type next commands:
+
+ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+
+ sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+
+ sudo apt-get update
+
+ sudo apt-get install ros-kinetic-desktop-full
+
+ apt-cache search ros-kinetic
+
+ echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+
+ source ~/.bashrc
+
+ sudo apt install python-rosdep python-rosinstall python-rosinstall-generator python-wstool build-essential
+
+ sudo apt install python-rosdep
+
+ sudo rosdep init
+
+ rosdep update
+
+ sudo apt-get install ros-noetic-catkin
+
+ mkdir -p ~/catkin_ws/src
+
+ cd ~/catkin_ws/
+
+inside it
+
+ catkin_make
+
+inside folder ~/catkin_ws paste:
+
+ cd ~/catkin_ws/src
+
+inside folder ~/catkin_ws/src paste:
+
+ git clone https://github.com/smart-methods/arduino_robot_arm.git 
+
+after that go back by paste :
+
+ cd ~/catkin_ws
+
+and inside ~/catkin_ws paste next commands :
+
+ rosdep install --from-paths src --ignore-src -r -y
+
+ sudo apt-get install ros-kinetic-moveit
+
+ sudo apt-get install ros-kinetic-joint-state-publisher ros-kinetic-joint-state-publisher-gui
+
+ sudo apt-get install ros-kinetic-gazebo-ros-control joint-state-publisher
+
+ sudo apt-get install ros-kinetic-ros-controllers ros-kinetic-ros-control
+
+After that close this page of terminal.
+
+
+here open next terminal and type the next:
+
+ sudo nano ~/.bashrc 
+
+click Enter > type password if you have > then you will be taken to a new page from the terminal 
+at the end of the (bashrc) file type the follwing line (location):
+
+ source /home/faisal/catkin_ws/devel/setup.bash
+
+then press:
+ 
+ctrl + o > Enter > ctrl + x 
+
+then you will go back the last terminal page and you should paste the next commands to open (Rviz program):
+
+ source ~/.bashrc
+
+ roslaunch robot_arm_pkg check_motors.launch
+
+
+(The following picture as a result of these steps):
+
+![9e0d3643-4ac6-4a50-958e-cba0e095d0ab](https://user-images.githubusercontent.com/109481718/182702157-a97e551b-728a-4d9e-84d6-b957d8ba93d3.jpg)
+
+
+
+
+
+
+
+
+
